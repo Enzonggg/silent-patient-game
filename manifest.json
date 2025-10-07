@@ -1,0 +1,41 @@
+{
+  "name": "The Silent Patient - Detective Game",
+  "short_name": "Silent Patient",
+  "description": "An interactive detective mystery game based on Alex Michaelides' psychological thriller",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#8B0000",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "images/MAIN FILE.PNG",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/MAIN FILE.PNG", 
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/MAIN FILE.PNG",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "features": [
+    "Cross-platform",
+    "Responsive design",
+    "Offline capability",
+    "Touch-friendly"
+  ]
+}

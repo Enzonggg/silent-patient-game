@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="An interactive detective mystery game based on Alex Michaelides' psychological thriller 'The Silent Patient'. Investigate evidence, solve puzzles, and uncover the truth.">
+    <meta name="keywords" content="detective game, mystery, The Silent Patient, Alex Michaelides, psychological thriller, interactive story">
+    <meta name="author" content="Detective Game Studio">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Silent Patient - Detective Game">
+    <meta property="og:description" content="Investigate the mystery behind Alicia Berenson's silence in this interactive detective game.">
+    <meta property="og:image" content="./images/MAIN FILE.PNG">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="The Silent Patient - Detective Game">
+    <meta property="twitter:description" content="Investigate the mystery behind Alicia Berenson's silence in this interactive detective game.">
+    <meta property="twitter:image" content="./images/MAIN FILE.PNG">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    <link rel="preload" href="images/MAIN FILE.PNG" as="image">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    
+    <title>The Silent Patient - Detective Game</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/MAIN FILE.PNG">
+    
+    <!-- PWA manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8B0000">
+    
+    <!-- iOS specific -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Silent Patient">
+    <link rel="apple-touch-icon" href="images/MAIN FILE.PNG">
+</head>
+<body>
+    <!-- Top Bar (hidden initially) -->
+    <div id="topBar" class="top-bar hidden">
+        <div class="left-section">
+            <span id="timer">⏱ 48:00</span>
+            <span id="phaseIndicator">• Phase 1 / 7</span>
+        </div>
+        <div class="right-section">
+            Book Review • Detective Mode
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <!-- Landing Page -->
+        <div id="landingPage" class="landing-page active">
+            <div class="landing-container">
+                <div class="cover-section">
+                    <img src="images/MAIN FILE.PNG" alt="The Silent Patient Cover" class="cover-image">
+                </div>
+                <div class="text-section">
+                    <h1>The Silent Patient</h1>
+                    <div class="subheading">by Alex Michaelides</div>
+                    
+                    <h2>About the Author</h2>
+                    <p>Alex Michaelides is a bestselling British Cypriot author and screenwriter. His debut novel, the psychological thriller The Silent Patient, is a New York Times and Sunday Times bestseller, with over 6.5 million copies sold.</p>
+                    
+                    <h2>No-Spoiler Summary</h2>
+                    <p>"The Silent Patient is a psychological thriller by Alex Michaelides, focusing on Alicia Berenson, a painter who becomes mute after being accused of murdering her husband. Theo Faber, a forensic psychologist, is obsessed with uncovering the truth behind Alicia's silence and murder. The novel explores themes of trauma, mental illness, and the nature of truth, offering suspenseful narratives and unexpected twists."</p>
+                    
+                    <div class="buttons-section">
+                        <button id="startInvestigation" class="primary-button">Start Investigation</button>
+                        <div class="links-section">
+                            <a href="#" id="charactersLink">Characters</a>
+                            <a href="#" id="accessibilityLink">Accessibility</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Content (phases will be loaded here) -->
+        <div id="gameContent" class="game-content hidden">
+            <!-- Phase content will be dynamically loaded here -->
+        </div>
+
+        <!-- Post-Game Content -->
+        <div id="postGameContent" class="post-game-content hidden">
+            <!-- Post-game screens will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Characters Modal -->
+    <div id="charactersModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Characters</h2>
+            <div class="characters-grid">
+                <div class="character-card">
+                    <img src="images/ALICIA.PNG" alt="Alicia">
+                    <h3>Alicia Berenson</h3>
+                    <p>A painter who becomes mute after being accused of murdering her husband.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/THEO.PNG" alt="Theo">
+                    <h3>Theo Faber</h3>
+                    <p>A forensic psychologist obsessed with uncovering Alicia's truth.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/GABRIEL.PNG" alt="Gabriel">
+                    <h3>Gabriel Berenson</h3>
+                    <p>Alicia's husband, found dead under mysterious circumstances.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/MAX.PNG" alt="Max">
+                    <h3>Max Berenson</h3>
+                    <p>Gabriel's brother, involved in the investigation.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/PAUL.PNG" alt="Paul">
+                    <h3>Paul Rose</h3>
+                    <p>Alicia's cousin, reluctant to cooperate with authorities.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/JEAN-FELIX.PNG" alt="Jean-Felix">
+                    <h3>Jean-Felix Martin</h3>
+                    <p>Former friend and art associate of Alicia.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/CHRISTIAN.PNG" alt="Christian">
+                    <h3>Christian</h3>
+                    <p>Connected to the case through various circumstances.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/DIOMEDES.PNG" alt="Diomedes">
+                    <h3>Professor Diomedes</h3>
+                    <p>Senior staff member at The Grove psychiatric facility.</p>
+                </div>
+                <div class="character-card">
+                    <img src="images/YURI.PNG" alt="Yuri">
+                    <h3>Yuri</h3>
+                    <p>Staff member at The Grove with insight into the case.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Modal -->
+    <div id="accessibilityModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Accessibility Options</h2>
+            <div class="accessibility-options">
+                <label>
+                    <input type="checkbox" id="largeText"> Large Text
+                </label>
+                <label>
+                    <input type="checkbox" id="highContrast"> High Contrast
+                </label>
+                <label>
+                    <input type="checkbox" id="backgroundAudio"> Background Audio
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Evidence Lightbox -->
+    <div id="evidenceLightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="close">&times;</span>
+            <div class="lightbox-nav">
+                <button id="prevImage" class="nav-btn">‹ Prev</button>
+                <button id="nextImage" class="nav-btn">Next ›</button>
+            </div>
+            <img id="lightboxImage" src="" alt="">
+            <div class="evidence-caption">
+                <h3 id="evidenceTitle"></h3>
+                <p id="evidenceDescription"></p>
+                <p id="evidenceQuote" class="evidence-quote"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fade Overlay -->
+    <div id="fadeOverlay" class="fade-overlay"></div>
+
+    <!-- Audio -->
+    <audio id="backgroundAudio" loop>
+        <source src="audio/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
